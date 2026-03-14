@@ -1,0 +1,33 @@
+image:
+  repository: ghcr.io/example/apro-risk-orchestrator
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  limits:
+    cpu: "1000m"
+    memory: "1Gi"
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 75
+
+env:
+  APP_ENV: prod
+  AWS_REGION: us-east-1
+  POSTGRES_DSN: ""
+  REDIS_URL: ""
+  KAFKA_BOOTSTRAP_SERVERS: ""
+  QDRANT_URL: ""
+  OPENROUTER_API_KEY_SECRET_ID: ""
+
+secretEnv: []

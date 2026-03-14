@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apro-risk-orchestrator"
+version = "0.1.0"
+description = "Agentic Portfolio Risk Orchestrator monorepo"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiokafka>=0.12.0",
+  "alembic>=1.16.0",
+  "boto3>=1.38.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "langgraph>=0.4.0",
+  "numpy>=2.2.0",
+  "openai>=1.76.0",
+  "opentelemetry-api>=1.33.0",
+  "pydantic>=2.11.0",
+  "pydantic-settings>=2.8.0",
+  "python-dotenv>=1.1.0",
+  "python-json-logger>=3.3.0",
+  "qdrant-client>=1.14.0",
+  "redis>=6.0.0",
+  "sqlalchemy>=2.0.40",
+  "structlog>=25.3.0",
+  "tenacity>=9.1.0",
+  "uvicorn>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.26.0",
+  "pytest-cov>=6.1.0",
+  "ruff>=0.11.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = [
+  "packages/contracts/src",
+  "packages/shared/src",
+  "apps/api-gateway/src",
+  "apps/orchestrator/src",
+  "apps/risk-engines/src",
+  "apps/ingestion/src",
+  "apps/alerts/src",
+  "apps/retrieval/src",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "packages/contracts/src",
+  "packages/shared/src",
+  "apps/api-gateway/src",
+  "apps/orchestrator/src",
+  "apps/risk-engines/src",
+  "apps/ingestion/src",
+  "apps/alerts/src",
+  "apps/retrieval/src",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["B008"]
